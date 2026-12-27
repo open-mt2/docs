@@ -4,73 +4,45 @@ import type { PrismTheme } from "prism-react-renderer";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
-const openmt2LightTheme: PrismTheme = {
-  plain: {
-    color: "#3b2a29",
-    backgroundColor: "#fbf1f0",
-  },
-  styles: [
-    {
-      types: ["comment", "prolog", "doctype", "cdata"],
-      style: { color: "#9a807d", fontStyle: "italic" },
-    },
-    { types: ["punctuation"], style: { color: "#6f5a58" } },
-    { types: ["namespace"], style: { opacity: 0.7 } },
-    {
-      types: ["property", "tag", "constant", "symbol", "deleted"],
-      style: { color: "#c0342f" },
-    },
-    { types: ["boolean", "number"], style: { color: "#b45309" } },
-    {
-      types: ["selector", "attr-name", "string", "char", "builtin", "inserted"],
-      style: { color: "#0f766e" },
-    },
-    {
-      types: ["operator", "entity", "url", "variable"],
-      style: { color: "#9f1239" },
-    },
-    {
-      types: ["atrule", "attr-value", "function", "class-name"],
-      style: { color: "#a21caf" },
-    },
-    { types: ["keyword"], style: { color: "#be123c", fontWeight: "600" } },
-    { types: ["regex", "important"], style: { color: "#b45309" } },
-    { types: ["important", "bold"], style: { fontWeight: "700" } },
-    { types: ["italic"], style: { fontStyle: "italic" } },
-  ],
-};
+// GitHub Pages project site: https://open-mt2.github.io/docs/
+// If you attach a custom domain, change `url` to the domain and `baseUrl` to "/".
+// Defaults match the upstream project site; override via env for a different host
+// (for example the Cloudflare Pages preview).
+const siteUrl = process.env.SITE_URL || "https://open-mt2.github.io";
+const baseUrl = process.env.BASE_URL || "/docs/";
 
-const openmt2DarkTheme: PrismTheme = {
+// Syntax palette derived from the charcoal mountain dusk tokens.
+const openmt2CodeTheme: PrismTheme = {
   plain: {
-    color: "#e9dedd",
-    backgroundColor: "#1a1112",
+    color: "#F5EDE4",
+    backgroundColor: "#1C1718",
   },
   styles: [
     {
       types: ["comment", "prolog", "doctype", "cdata"],
-      style: { color: "#8f7370", fontStyle: "italic" },
+      style: { color: "#997F7B", fontStyle: "italic" },
     },
-    { types: ["punctuation"], style: { color: "#b9a3a1" } },
+    { types: ["punctuation"], style: { color: "#C1ACA8" } },
     { types: ["namespace"], style: { opacity: 0.7 } },
     {
       types: ["property", "tag", "constant", "symbol", "deleted"],
-      style: { color: "#ff7b7b" },
+      style: { color: "#FF8F8F" },
     },
-    { types: ["boolean", "number"], style: { color: "#ffb86b" } },
+    { types: ["boolean", "number"], style: { color: "#E0A36A" } },
     {
       types: ["selector", "attr-name", "string", "char", "builtin", "inserted"],
-      style: { color: "#7ee0c3" },
+      style: { color: "#E8C4A0" },
     },
     {
       types: ["operator", "entity", "url", "variable"],
-      style: { color: "#ff9db0" },
+      style: { color: "#FF6B6B" },
     },
     {
       types: ["atrule", "attr-value", "function", "class-name"],
-      style: { color: "#f0a6ff" },
+      style: { color: "#F5EDE4" },
     },
-    { types: ["keyword"], style: { color: "#ff5c5c", fontWeight: "600" } },
-    { types: ["regex", "important"], style: { color: "#ffb86b" } },
+    { types: ["keyword"], style: { color: "#FF6B6B", fontWeight: "600" } },
+    { types: ["regex", "important"], style: { color: "#E0A36A" } },
     { types: ["important", "bold"], style: { fontWeight: "700" } },
     { types: ["italic"], style: { fontStyle: "italic" } },
   ],
@@ -87,20 +59,32 @@ const config: Config = {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  // GitHub Pages project site: https://open-mt2.github.io/docs/
-  // If you attach a custom domain, change this to the domain and set baseUrl to "/".
-  url: "https://open-mt2.github.io",
-  baseUrl: "/docs/",
+  url: siteUrl,
+  baseUrl,
 
   organizationName: "open-mt2",
   projectName: "docs",
 
   onBrokenLinks: "throw",
+  onBrokenAnchors: "warn",
 
   i18n: {
     defaultLocale: "en",
     locales: ["en"],
   },
+
+  // Self-hosted web fonts (Geist, Source Serif 4, JetBrains Mono) live in
+  // static/fonts; their @font-face rules are relative, so the stylesheet link
+  // is built from the configured baseUrl.
+  headTags: [
+    {
+      tagName: "link",
+      attributes: {
+        rel: "stylesheet",
+        href: `${baseUrl}fonts/fonts.css`,
+      },
+    },
+  ],
 
   plugins: [
     [
@@ -177,101 +161,29 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // The design is a single dark theme (charcoal mountain dusk).
     colorMode: {
       defaultMode: "dark",
-      respectPrefersColorScheme: true,
+      disableSwitch: true,
+      respectPrefersColorScheme: false,
     },
+    image: "img/og-image.jpg",
+    metadata: [
+      {
+        name: "keywords",
+        content:
+          "OpenMT2, Metin2, open source, game client, game engine, Neoeter, documentation",
+      },
+    ],
+    // The header and footer are swizzled (src/theme/Navbar, src/theme/Footer)
+    // and read their links from src/config/navigation.ts.
     navbar: {
       title: "OpenMT2",
-      logo: {
-        alt: "OpenMT2 logo",
-        src: "img/favicon.svg",
-      },
-      items: [
-        {
-          type: "docSidebar",
-          sidebarId: "docsSidebar",
-          position: "left",
-          label: "Docs",
-        },
-        {
-          type: "dropdown",
-          label: "Projects",
-          position: "left",
-          className: "navbar-projects",
-          items: [
-            {
-              label: "Client",
-              to: "/client/",
-            },
-            {
-              label: "Server",
-              to: "/server/",
-            },
-            {
-              label: "Neoeter",
-              to: "/neoeter/",
-            },
-            {
-              label: "Neoeter Python",
-              to: "/neoeter-python/",
-            },
-            {
-              label: "Other Projects",
-              to: "/other-projects/",
-            },
-          ],
-        },
-        {
-          href: "https://github.com/open-mt2",
-          label: "GitHub",
-          position: "right",
-        },
-      ],
-    },
-    footer: {
-      style: "dark",
-      links: [
-        {
-          title: "Docs",
-          items: [
-            {
-              label: "Introduction",
-              to: "/guide/intro",
-            },
-            {
-              label: "Roadmap",
-              to: "/guide/roadmap",
-            },
-            {
-              label: "Contributing",
-              to: "/guide/contributing",
-            },
-          ],
-        },
-        {
-          title: "Project",
-          items: [
-            {
-              label: "GitHub",
-              href: "https://github.com/open-mt2",
-            },
-            {
-              label: "Issues",
-              href: "https://github.com/open-mt2/docs/issues",
-            },
-            {
-              label: "Blog",
-              to: "/blog",
-            },
-          ],
-        },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} OpenMT2. Built with Docusaurus.`,
+      hideOnScroll: false,
     },
     prism: {
-      theme: openmt2LightTheme,
-      darkTheme: openmt2DarkTheme,
+      theme: openmt2CodeTheme,
+      darkTheme: openmt2CodeTheme,
     },
   } satisfies Preset.ThemeConfig,
 };

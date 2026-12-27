@@ -23,47 +23,87 @@
 <!--BEGIN COPY_CLIPBOARD-->
 <script type="text/javascript" src="$relpath^clipboard.js"></script>
 <!--END COPY_CLIPBOARD-->
+<script type="text/javascript" src="$relpath^jquery.js"></script>
 $treeview
 $search
 $mathjax
 <link href="$relpath^$stylesheet" rel="stylesheet" type="text/css" />
 $extrastylesheet
-<link href="$relpath^docusaurus.css?v=20261122e" rel="stylesheet" type="text/css" />
+<link href="$relpath^docusaurus.css?v=20261227b" rel="stylesheet" type="text/css" />
 <script type="text/javascript" src="$relpath^doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="$relpath^doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="$relpath^doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript">
-    // Follow the Docusaurus theme when the docs site is the parent.
-    try {
-        const docusaurusTheme = localStorage.getItem('theme');
-        if (docusaurusTheme === 'dark') DoxygenAwesomeDarkModeToggle.userPreference = true;
-        else if (docusaurusTheme === 'light') DoxygenAwesomeDarkModeToggle.userPreference = false;
-    } catch (e) {}
+    // The OpenMT2 design is dark-only; keep Doxygen Awesome in dark mode.
+    DoxygenAwesomeDarkModeToggle.userPreference = true
     DoxygenAwesomeDarkModeToggle.init()
     DoxygenAwesomeFragmentCopyButton.init()
     DoxygenAwesomeParagraphLink.init()
 </script>
 <script type="text/javascript">
+    // Footer sharing the docs site footer markup (see docusaurus.css .dx-footer).
     document.addEventListener('DOMContentLoaded', function () {
-        var nav = document.getElementById('side-nav');
-        var tree = document.getElementById('nav-tree');
-        var titlearea = document.getElementById('titlearea');
-        if (!nav) return;
-        var link = document.createElement('a');
-        link.className = 'back-to-docs';
-        link.href = '/docs/client/';
-        link.textContent = '← Back to docs';
-        if (titlearea) {
-            titlearea.appendChild(link);
-        } else if (tree && tree.parentNode) {
-            tree.parentNode.insertBefore(link, tree);
-        } else {
-            nav.prepend(link);
-        }
+        var footer = document.createElement('footer');
+        footer.className = 'dx-footer';
+        footer.innerHTML =
+            '<div class="dx-footer-inner">' +
+            '<div><a class="dx-brand" href="$relpath^../../"><img src="$relpath^../../img/favicon.svg" alt="" width="32" height="32"/>OpenMT2</a>' +
+            '<p>Documentation, guides and reference material.</p></div>' +
+            '<div class="dx-footer-col"><strong>Docs</strong>' +
+            '<a href="$relpath^../../guide/intro">Introduction</a>' +
+            '<a href="$relpath^../../guide/roadmap">Roadmap</a>' +
+            '<a href="$relpath^../../guide/contributing">Contributing</a></div>' +
+            '<div class="dx-footer-col"><strong>Project</strong>' +
+            '<a href="https://github.com/open-mt2">GitHub</a>' +
+            '<a href="https://github.com/open-mt2/docs/issues">Issues</a>' +
+            '<a href="$relpath^../../blog">Blog</a></div></div>';
+        document.body.appendChild(footer);
     });
 </script>
 </head>
 <body>
+<header class="dx-header">
+  <div class="dx-header-inner">
+    <a class="dx-brand" href="$relpath^../../"><img src="$relpath^../../img/favicon.svg" alt="" width="32" height="32"/>OpenMT2</a>
+    <button type="button" class="dx-menu-btn" aria-expanded="false" aria-controls="dx-nav">
+      <span>Menu</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="dx-nav" class="dx-nav" aria-label="Main">
+      <a href="$relpath^../../guide/intro">Docs</a>
+      <details>
+        <summary>Projects <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 4 3 3 3-3"/></svg></summary>
+        <div class="dx-menu">
+          <a href="$relpath^../../client/">Client</a>
+          <a href="$relpath^../../server/">Server</a>
+          <a href="$relpath^../../neoeter/">Neoeter</a>
+          <a href="$relpath^../../neoeter-python/">Neoeter Python</a>
+          <a href="$relpath^../../other-projects/">Other Projects</a>
+        </div>
+      </details>
+      <a href="$relpath^../../guide/roadmap">Roadmap</a>
+      <a class="dx-github-mobile" href="https://github.com/open-mt2">GitHub</a>
+    </nav>
+    <a class="dx-github" href="https://github.com/open-mt2" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</header>
+<script type="text/javascript">
+    (function () {
+        var button = document.querySelector('.dx-menu-btn');
+        var nav = document.getElementById('dx-nav');
+        if (!button || !nav) return;
+        function setOpen(open) {
+            nav.setAttribute('data-open', open ? 'true' : 'false');
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        button.addEventListener('click', function () {
+            setOpen(nav.getAttribute('data-open') !== 'true');
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') setOpen(false);
+        });
+    })();
+</script>
 <!--BEGIN FULL_SIDEBAR-->
 <div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
 <!--END FULL_SIDEBAR-->
